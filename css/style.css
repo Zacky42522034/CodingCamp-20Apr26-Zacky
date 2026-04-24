@@ -173,6 +173,58 @@ header h1 {
   color: var(--color-muted);
 }
 
+#name-form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+  max-width: 320px;
+  width: 100%;
+}
+
+#name-form input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#name-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.18);
+}
+
+#name-form button {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: calc(var(--radius) / 2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#name-form button:hover {
+  background-color: var(--color-primary-dk);
+  box-shadow: 0 2px 6px rgba(67, 97, 238, 0.35);
+}
+
+#name-form button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* ============================================================
    Focus Timer  (#focus-timer)
    ============================================================ */
@@ -429,6 +481,34 @@ form button[type="submit"]:focus-visible {
   padding: 0.5rem 0;
 }
 
+/* Filter / sort controls */
+#todo-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#todo-controls select {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) / 2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  appearance: auto;
+}
+
+#todo-controls select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.18);
+}
+
 /* ============================================================
    Quick Links  (#quick-links)
    ============================================================ */
@@ -579,4 +659,16 @@ form button[type="submit"]:focus-visible {
 /* Timer reset button hover (hard-coded #c8cdd2) */
 [data-theme="dark"] #timer-reset:hover:not(:disabled) {
   background-color: #3a3f5c;
+}
+
+/* Name form input */
+[data-theme="dark"] #name-form input {
+  background-color: var(--color-card);
+  color: var(--color-text);
+}
+
+/* Todo filter/sort selects */
+[data-theme="dark"] #todo-controls select {
+  background-color: var(--color-card);
+  color: var(--color-text);
 }

@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', (function () {
   const StorageManager = {
     TASKS_KEY: 'tld_tasks',
     LINKS_KEY: 'tld_links',
+    NAME_KEY:  'tld_name',
 
     loadTasks() {
       try {
@@ -40,12 +41,29 @@ document.addEventListener('DOMContentLoaded', (function () {
         // Storage unavailable; in-memory state remains intact
       }
     },
+
+    loadName() {
+      try {
+        return localStorage.getItem(this.NAME_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    },
+
+    saveName(name) {
+      try {
+        localStorage.setItem(this.NAME_KEY, name);
+      } catch (e) {
+        // Storage unavailable
+      }
+    },
   };
 
   const ClockWidget = {
     _greeting: null,
     _time: null,
     _date: null,
+    _name: '',
 
     getGreeting(hour) {
       if (hour >= 5 && hour <= 11) return 'Good morning';
@@ -70,17 +88,42 @@ document.addEventListener('DOMContentLoaded', (function () {
         day: 'numeric',
       });
 
-      const greeting = this.getGreeting(now.getHours());
+      const base = this.getGreeting(now.getHours());
+      const greeting = this._name ? `${base}, ${this._name}!` : base;
 
       this._greeting.textContent = greeting;
       this._time.textContent = timeStr;
       this._date.textContent = dateStr;
     },
 
+    setName(name) {
+      const trimmed = name.trim();
+      this._name = trimmed;
+      StorageManager.saveName(trimmed);
+      // Update greeting text immediately without waiting for next tick
+      const base = this.getGreeting(new Date().getHours());
+      this._greeting.textContent = trimmed ? `${base}, ${trimmed}!` : base;
+    },
+
     init() {
       this._greeting = document.getElementById('greeting');
       this._time = document.getElementById('clock-time');
       this._date = document.getElementById('clock-date');
+      this._name = StorageManager.loadName();
+
+      // Pre-fill the name input if a name was saved
+      const nameInput = document.getElementById('name-input');
+      if (nameInput && this._name) {
+        nameInput.value = this._name;
+      }
+
+      const nameForm = document.getElementById('name-form');
+      if (nameForm) {
+        nameForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          this.setName(nameInput.value);
+        });
+      }
 
       this.tick();
       setInterval(() => this.tick(), 1000);
@@ -172,6 +215,8 @@ document.addEventListener('DOMContentLoaded', (function () {
 
   const TodoList = {
     tasks: [],
+    filter: 'all',   // 'all' | 'active' | 'completed'
+    sort: 'date-asc', // 'date-asc' | 'date-desc' | 'name-asc' | 'name-desc'
 
     init() {
       this.tasks = StorageManager.loadTasks();
@@ -184,6 +229,22 @@ document.addEventListener('DOMContentLoaded', (function () {
         this.addTask(input.value);
         input.value = '';
       });
+
+      const filterSelect = document.getElementById('task-filter');
+      if (filterSelect) {
+        filterSelect.addEventListener('change', () => {
+          this.filter = filterSelect.value;
+          this.render();
+        });
+      }
+
+      const sortSelect = document.getElementById('task-sort');
+      if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+          this.sort = sortSelect.value;
+          this.render();
+        });
+      }
     },
 
     addTask(text) {
@@ -193,7 +254,7 @@ document.addEventListener('DOMContentLoaded', (function () {
         return;
       }
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
-      this.tasks.push({ id, text: trimmed, completed: false });
+      this.tasks.push({ id, text: trimmed, completed: false, createdAt: Date.now() });
       StorageManager.saveTasks(this.tasks);
       this.render();
     },
@@ -351,12 +412,34 @@ document.addEventListener('DOMContentLoaded', (function () {
       const list = document.getElementById('task-list');
       const empty = document.getElementById('todo-empty');
 
+      // Filter
+      let visible = this.tasks.filter((t) => {
+        if (this.filter === 'active') return !t.completed;
+        if (this.filter === 'completed') return t.completed;
+        return true;
+      });
+
+      // Sort
+      visible = visible.slice().sort((a, b) => {
+        switch (this.sort) {
+          case 'date-desc':
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          case 'name-asc':
+            return a.text.localeCompare(b.text);
+          case 'name-desc':
+            return b.text.localeCompare(a.text);
+          case 'date-asc':
+          default:
+            return (a.createdAt || 0) - (b.createdAt || 0);
+        }
+      });
+
       list.innerHTML = '';
-      this.tasks.forEach((task) => {
+      visible.forEach((task) => {
         list.appendChild(this.renderTask(task));
       });
 
-      empty.hidden = this.tasks.length > 0;
+      empty.hidden = visible.length > 0;
     },
   };
 

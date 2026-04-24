@@ -18,6 +18,10 @@
       <p id="greeting"></p>
       <time id="clock-time"></time>
       <p id="clock-date"></p>
+      <form id="name-form" aria-label="Set your name">
+        <input id="name-input" type="text" placeholder="Your name…" autocomplete="off" maxlength="40" />
+        <button type="submit">Set Name</button>
+      </form>
     </section>
 
     <section id="focus-timer" aria-label="Focus timer">
@@ -37,6 +41,19 @@
         <input id="todo-input" type="text" placeholder="Add a task…" autocomplete="off" />
         <button type="submit">Add</button>
       </form>
+      <div id="todo-controls" aria-label="Filter and sort tasks">
+        <select id="task-filter" aria-label="Filter tasks">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select id="task-sort" aria-label="Sort tasks">
+          <option value="date-asc">Oldest first</option>
+          <option value="date-desc">Newest first</option>
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+        </select>
+      </div>
       <ul id="task-list"></ul>
       <p id="todo-empty" hidden>No tasks yet. Add one above!</p>
     </section>
