@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Life Dashboard</h1>
+    <button id="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+  </header>
+
+  <main class="dashboard-grid">
+
+    <section id="clock-widget" aria-label="Clock and greeting">
+      <p id="greeting"></p>
+      <time id="clock-time"></time>
+      <p id="clock-date"></p>
+    </section>
+
+    <section id="focus-timer" aria-label="Focus timer">
+      <h2>Focus Timer</h2>
+      <output id="timer-display">25:00</output>
+      <div class="timer-controls">
+        <button id="timer-start">Start</button>
+        <button id="timer-stop" disabled>Stop</button>
+        <button id="timer-reset">Reset</button>
+      </div>
+      <p id="timer-ended-msg" hidden>Session complete!</p>
+    </section>
+
+    <section id="todo-list" aria-label="To-do list">
+      <h2>To-Do List</h2>
+      <form id="todo-form">
+        <input id="todo-input" type="text" placeholder="Add a task…" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="task-list"></ul>
+      <p id="todo-empty" hidden>No tasks yet. Add one above!</p>
+    </section>
+
+    <section id="quick-links" aria-label="Quick links">
+      <h2>Quick Links</h2>
+      <form id="links-form">
+        <input id="link-label" type="text" placeholder="Label" autocomplete="off" />
+        <input id="link-url" type="url" placeholder="https://…" autocomplete="off" />
+        <button type="submit">Add Link</button>
+      </form>
+      <p id="links-error" role="alert" hidden></p>
+      <ul id="links-list"></ul>
+      <p id="links-empty" hidden>No links yet. Add one above!</p>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
